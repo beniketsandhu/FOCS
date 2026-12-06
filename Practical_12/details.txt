@@ -1,0 +1,4 @@
+Practical 12: Create and configure a cloud-based virtual machine and perform basic Linux operations on it.
+
+Aim
+To create and configure a cloud-based virtual machine and perform basic Linux operations on the virtual machine.

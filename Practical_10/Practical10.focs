@@ -1,0 +1,23 @@
+# Practical 10: Create and manage a GitHub repository and synchronise local and remote repositories using basic Git commands.
+# Aim: To create and manage a GitHub repository and to synchronise the local and remote repositories using basic Git commands (remote, push, clone and pull).
+# Program and commands transcribed from the supplied FOCS practical file.
+
+# GitHub hosts remote Git repositories. The remote repository is called origin by convention. git
+# push uploads local commits to the remote, git pull downloads and merges new commits, and git
+# clone makes a complete local copy of a remote repository.
+# Steps on github.com
+# 1.      Sign in to github.com and click New repository.
+# 2.      Enter the repository name fcs-lab, choose Public or Private and click Create repository.
+# 3.      Copy the repository URL, e.g. https://github.com/<username>/fcs-lab.git.
+# 4.      Authenticate with a personal access token (or an SSH key) when Git asks for credentials.
+# The commands below are identical for GitHub; only the URL of origin differs. As the lab machine
+# has no internet connection during this run, a local bare repository (~/remote/fcs-lab.git) is
+# used as the remote to demonstrate the same push, clone and pull workflow.
+git remote add origin https://github.com/<username>/fcs-lab.git   # for GitHub
+git init --bare -b main ~/remote/fcs-lab.git      # local stand-in for the remote
+git init -b main work/fcs-lab ; cd work/fcs-lab
+git remote add origin ~/remote/fcs-lab.git ; git remote -v
+git push -u origin main
+git clone ~/remote/fcs-lab.git ~/clone/fcs-lab
+# edit and push from the clone, then in work/fcs-lab:
+git pull ; git log --oneline

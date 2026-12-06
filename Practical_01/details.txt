@@ -1,0 +1,4 @@
+Practical 1: Installation, configuration and customisation of the Linux (Ubuntu) operating system.
+
+Aim
+To install Ubuntu Linux and perform basic configuration and customisation of the operating system.

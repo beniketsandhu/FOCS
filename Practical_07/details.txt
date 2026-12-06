@@ -1,0 +1,4 @@
+Practical 7: Linux memory management commands: overview, free, vmstat, memory allocation system calls (malloc, sbrk); analysis of memory allocation and utilization by running processes.
+
+Aim
+To implement and use Linux memory management commands – free, vmstat and the memory allocation calls malloc and sbrk – and to analyse how memory is allocated and utilized by running processes.

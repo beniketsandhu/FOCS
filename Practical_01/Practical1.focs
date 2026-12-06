@@ -1,0 +1,34 @@
+# Practical 1: Installation, configuration and customisation of the Linux (Ubuntu) operating system.
+# Aim: To install Ubuntu Linux and perform basic configuration and customisation of the operating system.
+# Program and commands transcribed from the supplied FOCS practical file.
+
+# Ubuntu is a Debian-based Linux distribution. Ubuntu 22.04 LTS (or later) can be installed on a
+# VirtualBox virtual machine or as a dual-boot system by following these steps:
+# 1.      Download the Ubuntu Desktop ISO image from ubuntu.com/download.
+# 2.      Create a bootable USB drive (Rufus / balenaEtcher) or attach the ISO file to a new
+# virtual machine.
+# 3.      Boot from the USB/ISO and select “Try or Install Ubuntu”.
+# 4.      Select the language and the keyboard layout.
+# 5.      Choose the installation type (erase disk and install Ubuntu, or “Something else” for
+# manual partitioning / dual boot).
+# 6.      Select the time zone and create the user name, computer name and password.
+# 7.      Wait for the installation to finish, remove the installation media and restart the
+# computer.
+# 8.      Log in and open the terminal using Ctrl+Alt+T.
+# Configuration – checking the installed system
+lsb_release -a
+uname -r
+hostname
+echo $SHELL
+# locale | head -3
+dpkg -l | wc -l
+df -h /
+# Customisation – aliases and environment variables
+# Ubuntu’s ~/.bashrc automatically reads ~/.bash_aliases, so personal shortcuts are kept there.
+echo "alias ll='ls -alF'" > ~/.bash_aliases
+echo "alias cls='clear'" >> ~/.bash_aliases
+echo "export EDITOR=nano" >> ~/.bash_aliases
+# . ~/.bash_aliases
+cat ~/.bash_aliases
+echo $EDITOR
+# ll ~/fcs_lab/exp1

@@ -1,0 +1,23 @@
+# Practical 4: Directory-oriented commands: cd, pwd, mkdir, rmdir and their options.
+# Aim: To execute directory-oriented commands – cd, pwd, mkdir and rmdir – and their options.
+# Program and commands transcribed from the supplied FOCS practical file.
+
+# Command | Purpose | Options used
+# pwd | Show the absolute path of the current directory | –
+# cd <dir> | Move into a directory | cd .. , cd ~ , cd -
+# mkdir <dir> | Create a directory | -p (create parents), -v (verbose)
+# rmdir <dir> | Remove an EMPTY directory | -p (remove parents), -v (verbose)
+
+# Commands executed
+pwd
+mkdir -v college
+mkdir -p -v college/cse/sem1/fcs
+cd college/cse ; pwd
+cd sem1/fcs ; pwd
+cd ../.. ; pwd
+cd -
+cd ~ ; pwd
+find ~/fcs_lab/exp4/college -type d
+rmdir college
+rmdir -v college/cse/sem1/fcs
+rmdir -p -v college/cse/sem1

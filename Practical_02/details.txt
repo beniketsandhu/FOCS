@@ -1,0 +1,4 @@
+Practical 2: Time stamping and automating execution using a Makefile.
+
+Aim
+To understand time stamping of files and to automate the execution of tasks using a Makefile with the GNU make utility (without using the GCC compiler).

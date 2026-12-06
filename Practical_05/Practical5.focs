@@ -1,0 +1,27 @@
+# Practical 5: Basic and user status commands: su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot, clear and their options.
+# Aim: To execute the basic and user status commands of Linux such as su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot and clear along with their options.
+# Program and commands transcribed from the supplied FOCS practical file.
+
+# Command | Purpose | Options used
+# su | Switch to another user (su - gives a login shell) | -, -c <cmd>
+# sudo | Run one command with administrator (root) privileges | sudo <command>
+# man / help | Manual pages / help for shell built-in commands | man <cmd>, help <cmd>, <cmd> --help
+# history | List previously executed commands | history 5
+# who / whoami | Logged-in users / current user name | who -b (last boot)
+# id | User ID, group ID and groups | -un, -u
+# uname | Kernel and system information | -s, -r, -m, -a
+# uptime | How long the system has been running, load average | -p (pretty)
+# free | Memory usage | -h, -m
+# tty | Terminal device name | –
+# cal | Calendar (python3 -m calendar is used here as an equivalent) | year month
+# date | System date and time | +FORMAT
+# hostname | Show or set the computer name | –
+# reboot | Restart the system (not executed during this lab session) | –
+# clear | Clear the terminal screen | –
+
+# Commands executed
+whoami ; id ; id -un ; uname ; uname -r ; uname -a ; hostname ; tty
+date ; date "+%d-%m-%Y %H:%M:%S" ; python3 -m calendar 2026 12
+uptime ; uptime -p ; free -h ; free -m
+who -b ; help pwd | head -4 ; ls --help | head -4 ; history
+su - beniket -c 'id -un'     # run from the root account

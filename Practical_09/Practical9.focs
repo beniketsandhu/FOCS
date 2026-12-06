@@ -1,0 +1,22 @@
+# Practical 9: File management, directory navigation, file viewing and obtaining command help through the terminal.
+# Aim: To learn and execute basic Linux command-line operations for file management, directory navigation, file viewing and obtaining command help through the terminal.
+# Program and commands transcribed from the supplied FOCS practical file.
+
+# Task | Commands
+# File and directory management | mkdir, touch, cp -r, mv, rm -r, find, du -sh
+# Directory navigation | pwd, cd, ls -l, find . -name "*.txt"
+# File viewing and searching | cat -n, head, tail, wc, sort, uniq -c, grep -n
+# File permissions | ls -l, chmod 600 file, chmod u+x file, stat
+# Getting help | command --help, help <builtin>, type <command>, man <command>
+
+# Commands executed
+mkdir -p project/src project/docs
+touch project/src/main.txt project/docs/readme.txt
+find project
+cp -r project backup ; mv backup/docs backup/documents ; ls backup ; rm -r backup
+printf 'apple\nbanana\ncherry\nbanana\n' > fruits.txt
+cat -n fruits.txt ; head -n 2 fruits.txt ; tail -n 2 fruits.txt
+grep -n banana fruits.txt ; wc fruits.txt ; sort fruits.txt | uniq -c
+ls -l fruits.txt ; chmod 600 fruits.txt ; ls -l fruits.txt
+stat -c '%A %U %n' fruits.txt ; du -sh .
+cp --help | head -4 ; help type | head -3

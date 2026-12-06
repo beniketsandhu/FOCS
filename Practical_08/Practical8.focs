@@ -1,0 +1,31 @@
+# Practical 8: Version control: basic concepts and fundamental Git operations – repository creation, staging, committing and viewing commit history.
+# Aim: To understand the basic concepts of version control and to perform fundamental Git operations such as repository creation, staging, committing and viewing the commit history.
+# Program and commands transcribed from the supplied FOCS practical file.
+
+# A version control system records changes made to files over time so that earlier versions can be
+# recalled and several people can work together. Git is a distributed version control system:
+# every working copy holds the complete history. A file moves through three areas – the working
+# directory, the staging area (index) and the repository (committed history).
+# Command | Purpose
+# git config | Set the user name and e-mail used in commits
+# git init | Create a new repository
+# git status | Show changed, staged and untracked files
+# git add | Move changes to the staging area
+# git commit -m | Save the staged changes as a commit
+# git diff | Show changes not yet staged
+# git log --oneline | Show the commit history
+# git show --stat | Show the details of a commit
+
+# Commands executed
+git config --global user.name "Beniket Sandhu"
+git config --global user.email "beniket@example.com"
+git init -b main fcs-repo ; cd fcs-repo
+echo "FCS lab notes" > notes.txt
+git status
+git add notes.txt ; git status -s
+git commit -m "Add notes file"
+echo "Linux commands practised" >> notes.txt
+git diff
+git add notes.txt ; git commit -m "Update notes"
+git log --oneline
+git show --stat

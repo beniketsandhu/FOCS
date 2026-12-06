@@ -1,0 +1,37 @@
+# Practical 2: Time stamping and automating execution using a Makefile.
+# Aim: To understand time stamping of files and to automate the execution of tasks using a Makefile with the GNU make utility (without using the GCC compiler).
+# Program and commands transcribed from the supplied FOCS practical file.
+
+# Every file in Linux carries time stamps (access, modification and change time). The make utility
+# compares these time stamps: a target is rebuilt only when one of its source files is newer than
+# the target. A Makefile therefore automates repetitive work such as generating reports, creating
+# time-stamped backups and cleaning up. In this experiment the Makefile uses only shell commands,
+# so no compiler is required.
+# Makefile
+# Makefile - automating tasks and time stamping (no compiler needed)
+SRC   = notes.txt data.txt
+OUT   = report.txt
+STAMP = $(shell date +%Y-%m-%d_%H-%M-%S)
+all: $(OUT) backup
+$(OUT): $(SRC)
+@echo "Building $(OUT) ..."
+@echo "Report generated on: $$(date)" > $(OUT)
+@cat $(SRC) >> $(OUT)
+backup: $(OUT)
+@mkdir -p backup
+@cp $(OUT) backup/report_$(STAMP).txt
+@echo "Backup created: backup/report_$(STAMP).txt"
+# stamp:
+@echo "Current timestamp: $(STAMP)"
+@stat -c '%n  last modified: %y' $(SRC) $(OUT)
+# clean:
+rm -rf $(OUT) backup
+.PHONY: all backup stamp clean
+# Commands used
+cat > notes.txt, cat > data.txt   # create the source files
+make                             # build report and take a backup
+make report.txt                  # target already up to date
+touch notes.txt                  # change the time stamp of a source
+make report.txt                  # make rebuilds because notes.txt is newer
+make stamp                       # show current time stamp and file times
+make clean                       # remove generated files
