@@ -15,17 +15,17 @@
 
 # Program: mem_demo.py (malloc and sbrk through libc)
 import ctypes
-# libc = ctypes.CDLL("libc.so.6")
+libc = ctypes.CDLL("libc.so.6")
 libc.malloc.restype = ctypes.c_void_p
 libc.malloc.argtypes = [ctypes.c_size_t]
 libc.free.argtypes = [ctypes.c_void_p]
 libc.sbrk.restype = ctypes.c_void_p
 libc.sbrk.argtypes = [ctypes.c_long]
 def usage(label):
-print(label)
-for line in open("/proc/self/status"):
-if line.startswith(("VmSize", "VmRSS")):
-print("   ", line.strip())
+    print(label)
+    for line in open("/proc/self/status"):
+        if line.startswith(("VmSize", "VmRSS")):
+            print("   ", line.strip())
 # usage("Start of program")
 print("Program break (sbrk(0))        :", hex(libc.sbrk(0)))
 libc.sbrk(1024 * 1024)            # move the program break up by 1 MB

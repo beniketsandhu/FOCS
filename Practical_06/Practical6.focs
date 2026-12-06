@@ -13,22 +13,22 @@ import os, sys
 print(f"Parent  : PID={os.getpid()}, PPID={os.getppid()}")
 pid = os.fork()                       # fork(): create a child process
 if pid == 0:                          # ---- child process ----
-print(f"Child   : PID={os.getpid()}, parent PID={os.getppid()}")
-print("Child   : replacing my image with exec -> ls -l")
-sys.stdout.flush()
-os.execvp("ls", ["ls", "-l", "."])   # exec(): run a new program
-print("this line is never reached")
+    print(f"Child   : PID={os.getpid()}, parent PID={os.getppid()}")
+    print("Child   : replacing my image with exec -> ls -l")
+    sys.stdout.flush()
+    os.execvp("ls", ["ls", "-l", "."])   # exec(): run a new program
+    print("this line is never reached")
 else:                                 # ---- parent process ----
-print(f"Parent  : created child {pid}, now calling wait()")
-sys.stdout.flush()
-cpid, status = os.wait()          # wait(): wait for the child to end
-print(f"Parent  : child {cpid} done, exit status = {os.WEXITSTATUS(status)}")
+    print(f"Parent  : created child {pid}, now calling wait()")
+    sys.stdout.flush()
+    cpid, status = os.wait()          # wait(): wait for the child to end
+    print(f"Parent  : child {cpid} done, exit status = {os.WEXITSTATUS(status)}")
 # Program 2: zombie_demo.py (process life cycle)
 import os, time
 pid = os.fork()
 if pid == 0:
-print(f"Child  {os.getpid()}: exiting immediately")
-os._exit(0)
+    print(f"Child  {os.getpid()}: exiting immediately")
+    os._exit(0)
 print(f"Parent {os.getpid()}: sleeping 4 s without calling wait()")
 time.sleep(4)
 os.wait()                      # reap the child
