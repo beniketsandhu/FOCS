@@ -2,3 +2,11 @@ Practical 1: Installation, configuration and customisation of the Linux (Ubuntu)
 
 Aim
 To install Ubuntu Linux and perform basic configuration and customisation of the operating system.
+
+Screenshot explanations (place each note directly below its matching screenshot):
+
+Fig. 1.1 — Ubuntu system information
+`lsb_release -a` identifies the Ubuntu release; `uname -r` shows the Linux kernel version; `hostname` prints the computer name; `echo $SHELL` shows the active shell; `locale` reports language and regional settings; `dpkg -l | wc -l` counts installed packages; and `df -h /` shows free and used space on the root disk.
+
+Fig. 1.2 — Shell aliases and environment settings
+The lines added to `~/.bash_aliases` define `ll` as a detailed directory listing, `cls` as a screen clear, and `EDITOR` as `nano`. Sourcing the file loads the aliases into the current shell; `cat` confirms the saved settings, `$EDITOR` displays the selected editor, and `ll` demonstrates the alias.
