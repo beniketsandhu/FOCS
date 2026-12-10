@@ -1,0 +1,74 @@
+name: Practicals 12-14 Cloud Output Capture
+on:
+  push:
+    paths:
+      - ".github/workflows/practicals-12-14-cloud-output.yml"
+jobs:
+  practicals-12-14:
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    steps:
+      - name: Practical 12 - cloud VM Linux operations
+        shell: bash
+        run: |
+          set -e
+          echo "=== Environment ==="
+          cat /etc/os-release | head -4
+          echo "GCE provisioning was not run; this is a GitHub-hosted AWS Ubuntu VM."
+          mkdir -p cloud_demo
+          cd cloud_demo
+          echo "Hello from my cloud VM" > hello.txt
+          echo "=== cat hello.txt ; ls -l ==="
+          cat hello.txt
+          ls -l
+          echo "=== whoami ; pwd ; uname -a ==="
+          whoami
+          pwd
+          uname -a
+          echo "=== df -h / ; free -h ; uptime ==="
+          df -h /
+          free -h
+          uptime
+      - name: Practical 13 - virtualization checks
+        shell: bash
+        run: |
+          set -e
+          echo "=== lscpu | grep -E 'Hypervisor vendor|Virtualization type' ==="
+          lscpu | grep -E "Hypervisor vendor|Virtualization type"
+          echo "=== grep -c hypervisor /proc/cpuinfo ==="
+          grep -c hypervisor /proc/cpuinfo
+          echo "=== nproc ; free -h | head -2 ==="
+          nproc
+          free -h | head -2
+      - name: Practical 14 - performance monitoring
+        shell: bash
+        run: |
+          set -e
+          echo "=== top -b -n 1 | head -15 ==="
+          top -b -n 1 | head -15
+          echo "=== vmstat 1 5 ==="
+          vmstat 1 5
+          echo "=== free -h ; cat /proc/loadavg ==="
+          free -h
+          cat /proc/loadavg
+          echo "=== three-second CPU-load sample ==="
+          yes > /dev/null &
+          LOAD_PID=$!
+          sleep 3
+          top -b -n 1 | head -10
+          kill "$LOAD_PID"
+          wait "$LOAD_PID" 2>/dev/null || true
+          echo "=== disk and file-system checks ==="
+          grep vda /proc/diskstats || echo "No vda-named disk on this AWS runner."
+          lsblk
+          df -h /
+          du -sh "$HOME"
+          echo "=== iostat -y 1 2 ==="
+          if ! command -v iostat >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq sysstat
+          fi
+          iostat -y 1 2
+          echo "=== ps -eo pid,user,%cpu,%mem,comm --sort=-%cpu | head -5 ==="
+          ps -eo pid,user,%cpu,%mem,comm --sort=-%cpu | head -5
