@@ -1,4 +1,0 @@
-Practical 5: Basic and user status commands: su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot, clear and their options.
-
-Aim
-To execute the basic and user status commands of Linux such as su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot and clear along with their options.

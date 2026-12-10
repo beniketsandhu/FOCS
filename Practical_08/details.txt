@@ -1,4 +1,0 @@
-Practical 8: Version control: basic concepts and fundamental Git operations – repository creation, staging, committing and viewing commit history.
-
-Aim
-To understand the basic concepts of version control and to perform fundamental Git operations such as repository creation, staging, committing and viewing the commit history.

@@ -1,4 +1,0 @@
-Practical 3: Basic Linux commands: navigation (ls, cd), file manipulation (cp, mv, rm) and viewing (cat, less), where is / what is and their options.
-
-Aim
-To execute the basic commands of the Linux OS for navigation (ls, cd), file manipulation (cp, mv, rm) and file viewing (cat, less), and the commands used to locate and identify a command (whereis, which, type), along with their options.

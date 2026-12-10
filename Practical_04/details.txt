@@ -1,4 +1,0 @@
-Practical 4: Directory-oriented commands: cd, pwd, mkdir, rmdir and their options.
-
-Aim
-To execute directory-oriented commands – cd, pwd, mkdir and rmdir – and their options.

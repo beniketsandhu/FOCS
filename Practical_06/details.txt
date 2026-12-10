@@ -1,4 +1,0 @@
-Practical 6: Create and manage processes using the system calls fork(), exec() and wait(); parent–child relationship and process life cycle in Linux.
-
-Aim
-To write programs that create and manage processes using the system calls fork(), exec() and wait(), and to study the parent–child relationship and the process life-cycle behaviour in Linux.

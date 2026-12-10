@@ -1,4 +1,0 @@
-Practical 11: Basic concepts of cloud computing: IaaS, PaaS, SaaS and deployment models through hands-on activities.
-
-Aim
-To understand the basic concepts of cloud computing, including the cloud service models (IaaS, PaaS, SaaS) and deployment models, through hands-on activities.

@@ -1,4 +1,0 @@
-Practical 13: Virtualization: creating and using a virtual machine in a virtualization environment.
-
-Aim
-To understand the concept of virtualization by creating and using a virtual machine in a virtualization environment.

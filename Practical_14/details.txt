@@ -1,4 +1,0 @@
-Practical 14: Analysing computer system performance by monitoring CPU utilization, memory usage, disk activity and running processes using top, htop, vmstat, iostat and free.
-
-Aim
-To analyse computer system performance by monitoring CPU utilization, memory usage, disk activity and running processes using the Linux monitoring commands top, htop, vmstat, iostat and free.
